@@ -22,4 +22,4 @@ if (!result.success) {
 await cp("docs/index.html", `${out}/index.html`);
 await cp("dist/styles.css", `${out}/styles.css`);
 await cp("dist/fonts.css", `${out}/fonts.css`);
-console.log("docs built:", result.outputs.map((o) => `${o.path.split("/").pop()} ${(o.size / 1024).toFixed(0)}KB`).join(", "));
+console.log("docs built:", result.outputs.map((o) => `${o.path.split(/[\\/]/).pop()} ${(o.size / 1024).toFixed(0)}KB`).join(", "));

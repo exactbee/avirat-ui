@@ -63,14 +63,14 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "NODE_ENV=production bun scripts/build.ts",
+    "build": "bun scripts/build.ts",
     "typecheck": "tsc --noEmit -p .",
     "audit:contrast": "bun scripts/contrast-audit.ts",
     "test": "bun test",
-    "docs": "NODE_ENV=production bun scripts/build.ts && NODE_ENV=production bun scripts/build-docs.ts",
+    "docs": "bun scripts/build.ts && bun scripts/build-docs.ts",
     "docs:serve": "bun run docs && bunx serve docs-dist",
     "test:e2e": "playwright test",
-    "prepublishOnly": "bun scripts/check-publish.ts && bun run typecheck && bun test && bun run build"
+    "prepublishOnly": "bun scripts/check-publish.ts && bun run typecheck && bun run build && bun test"
   },
   "peerDependencies": {
     "react": ">=19",

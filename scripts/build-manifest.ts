@@ -87,7 +87,7 @@ for (const entry of entries) {
     const sym = exp.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exp) : exp;
     const decl = sym.declarations?.[0];
     if (!decl || !ts.isFunctionDeclaration(decl) || !decl.body) continue;
-    const file = relative(root, decl.getSourceFile().fileName);
+    const file = relative(root, decl.getSourceFile().fileName).split(/[\\/]/).join("/");
     const category = categoryByFile[file];
     if (!category) continue;
     const body = decl.getText();

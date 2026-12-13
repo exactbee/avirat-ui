@@ -1,7 +1,16 @@
 // Builds the package: ESM JavaScript (Bun bundler), type declarations (tsc) and CSS.
-import { rmSync } from "node:fs";
+// Works the same on macOS, Linux and Windows (cmd.exe or PowerShell), from any folder.
+import { chmodSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { $ } from "bun";
 
+// Bun picks the production JSX runtime from NODE_ENV when it starts, so run again with it set.
+// (Setting it with `NODE_ENV=production bun ...` doesn't work in cmd.exe.)
+if (process.env.NODE_ENV !== "production") {
+  const again = Bun.spawnSync([process.execPath, import.meta.path], { env: { ...process.env, NODE_ENV: "production" }, stdio: ["inherit", "inherit", "inherit"] });
+  process.exit(again.exitCode ?? 1);
+}
+process.chdir(join(import.meta.dir, ".."));
 rmSync("dist", { recursive: true, force: true });
 
 const result = await Bun.build({
@@ -42,5 +51,6 @@ if (!mcp.success) {
   for (const log of mcp.logs) console.error(log);
   process.exit(1);
 }
-await $`chmod +x dist/mcp.js`;
+// Windows has no executable bit; npm makes the bin runnable there on install.
+if (process.platform !== "win32") chmodSync("dist/mcp.js", 0o755);
 console.log("mcp: dist/mcp.js");

@@ -367,7 +367,7 @@ describe("agent docs", () => {
       .map((x) => JSON.stringify(x))
       .join("\n");
     const res = spawnSync("node", [join(root, "dist/mcp.js")], { input: input + "\n", encoding: "utf8", timeout: 10000 });
-    const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
+    const lines = res.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l));
     expect(lines[1].result.content[0].text).toContain("Seasonal themes");
     expect(JSON.parse(lines[2].result.content[0].text).category).toBe("agent");
   });

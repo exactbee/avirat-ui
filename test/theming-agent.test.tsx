@@ -198,7 +198,7 @@ describe("built files", () => {
       .map((x) => JSON.stringify(x))
       .join("\n");
     const res = spawnSync("node", [dist("mcp.js")], { input: input + "\n", encoding: "utf8", timeout: 10000 });
-    const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
+    const lines = res.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l));
     expect(lines[0].result.serverInfo.name).toBe("avirat-ui");
     expect(lines[1].result.tools.map((t: { name: string }) => t.name)).toEqual(["list_components", "get_component", "search_components", "get_guide", "get_tokens"]);
     expect(JSON.parse(lines[2].result.content[0].text).name).toBe("Tabs");

@@ -1,0 +1,6 @@
+# Keep LF line endings on every platform, so builds, tests and the published files match.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.ico binary
