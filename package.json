@@ -1,0 +1,140 @@
+{
+  "name": "@exactbee/avirat-ui",
+  "version": "0.1.0",
+  "description": "The Avirat Labs design system as React components: neo-brutalist, accessible, agent-ready (WebMCP), with optional 3D views.",
+  "license": "MIT",
+  "author": "Divyansh Bhatt",
+  "homepage": "https://github.com/exactbee/avirat-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exactbee/avirat-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/exactbee/avirat-ui/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./three": {
+      "types": "./dist/three/index.d.ts",
+      "import": "./dist/three/index.js"
+    },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "import": "./dist/table/index.js"
+    },
+    "./agent": {
+      "types": "./dist/agent/index.d.ts",
+      "import": "./dist/agent/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens/index.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./manifest.json": "./dist/manifest.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs/*.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production bun scripts/build.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "audit:contrast": "bun scripts/contrast-audit.ts",
+    "test": "bun test",
+    "docs": "NODE_ENV=production bun scripts/build.ts && NODE_ENV=production bun scripts/build-docs.ts",
+    "docs:serve": "bun run docs && bunx serve docs-dist",
+    "test:e2e": "playwright test",
+    "prepublishOnly": "bun scripts/check-publish.ts && bun run typecheck && bun test && bun run build"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "three": ">=0.170",
+    "@react-three/fiber": "^9.0.0",
+    "@tanstack/react-table": "^8.20.0",
+    "@tanstack/react-virtual": "^3.10.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "@tanstack/react-virtual": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "use-webmcp-tool": "^0.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@playwright/test": "^1.66.0",
+    "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-virtual": "^3.14.34",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "axe-core": "^4.14.1",
+    "happy-dom": "^21.0.4",
+    "postcss": "8",
+    "postcss-selector-parser": "7",
+    "react": "19",
+    "react-dom": "19",
+    "three": "^0.187.0",
+    "typescript": "5"
+  },
+  "bin": {
+    "avirat-ui-mcp": "dist/mcp.js"
+  },
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "neo-brutalism",
+    "accessibility",
+    "webmcp",
+    "ai-agents",
+    "mcp",
+    "three",
+    "bun"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

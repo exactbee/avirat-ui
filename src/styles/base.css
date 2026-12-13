@@ -1,0 +1,48 @@
+/* ---------- Base ---------- */
+@layer avirat.base {
+  .av-root {
+    font-family: var(--av-font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 500;
+    color: var(--av-ink);
+    background-color: var(--av-paper);
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: none;
+    interpolate-size: allow-keywords;
+    scrollbar-color: var(--av-ink) var(--av-sand);
+  }
+  .av-root *, .av-root *::before, .av-root *::after { box-sizing: border-box; }
+  .av-root :where(h1, h2, h3, h4) { font-family: var(--av-font-display); font-weight: 800; text-wrap: balance; margin: 0; }
+  .av-root :where(p, li) { text-wrap: pretty; }
+  .av-root a { color: var(--av-ink); text-underline-offset: 0.2em; }
+  .av-root :focus-visible { outline: 3px solid var(--av-ink); outline-offset: 3px; }
+  @media (hover: hover) { .av-root a:not([class]):hover { color: var(--av-link-hover); } }
+
+  .av-grid-paper {
+    background-image:
+      linear-gradient(var(--av-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--av-grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  .av-display { font-family: var(--av-font-display); font-weight: 800; }
+  .av-container { max-width: var(--av-content-max); margin-inline: auto; padding-inline: var(--av-space-5); }
+  .av-band { border-block: var(--av-stroke-bold) solid var(--av-ink); }
+  .av-band--1 { background-color: var(--av-band-1); }
+  .av-band--2 { background-color: var(--av-band-2); }
+  .av-band--3 { background-color: var(--av-band-3); }
+  .av-band--indigo { background-color: var(--av-indigo); color: var(--av-on-indigo); }
+  .av-band--accent { background-color: var(--av-accent); }
+  .av-visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .av-skip-link { position: absolute; inset-inline-start: var(--av-space-4); top: -100px; z-index: var(--av-z-toast); }
+  .av-skip-link:focus-visible { top: var(--av-space-4); }
+
+  @media (max-width: 720px) {
+    .av-container { padding-inline: var(--av-space-4); }
+    .av-grid-paper { background-size: 24px 24px; }
+  }
+}
